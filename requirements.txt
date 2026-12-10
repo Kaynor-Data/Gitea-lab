@@ -1,0 +1,4 @@
+# Dépendances Python du lab (environnement virtuel local)
+pyspark==4.0.1              # même version de Spark que l'image Docker
+psycopg2-binary>=2.9.10     # connexion PostgreSQL / Citus
+pytest                      # tests des jobs

@@ -1,0 +1,115 @@
+==============================================================
+ GITEA-LAB - INSTRUCTIONS DE DÉMARRAGE
+==============================================================
+
+Prérequis :
+  - Git
+  - Python 3.10 à 3.13
+  - Docker (Docker Desktop sous Windows)
+  - Java 17 ou plus (seulement pour lancer PySpark en local, étape 5)
+
+
+--------------------------------------------------------------
+ 1. RÉCUPÉRER LE DÉPÔT
+--------------------------------------------------------------
+git clone https://github.com/Kaynor-Data/Gitea-lab.git
+cd Gitea-lab
+
+
+--------------------------------------------------------------
+ 2. CRÉER L'ENVIRONNEMENT VIRTUEL PYTHON
+--------------------------------------------------------------
+Windows         : python -m venv venv
+Linux / macOS   : python3 -m venv venv
+
+-> Crée un dossier venv/ (déjà ignoré par Git grâce au .gitignore).
+
+
+--------------------------------------------------------------
+ 3. ACTIVER L'ENVIRONNEMENT VIRTUEL
+--------------------------------------------------------------
+Windows (cmd ou PowerShell) : venv\Scripts\activate
+Windows (Git Bash)          : source venv/Scripts/activate
+Linux / macOS               : source venv/bin/activate
+
+-> Le terminal affiche (venv) au début de la ligne quand c'est actif.
+
+En cas d'erreur PowerShell "l'exécution de scripts est désactivée" :
+   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+puis relancer : venv\Scripts\activate
+
+
+--------------------------------------------------------------
+ 4. INSTALLER LES DÉPENDANCES
+--------------------------------------------------------------
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+
+Vérifier : pip list
+
+
+--------------------------------------------------------------
+ 5. TESTER LE JOB SPARK EN LOCAL (sans Docker)
+--------------------------------------------------------------
+java -version                      (doit afficher 17 ou plus)
+python jobs_spark/demo_job.py
+
+-> Affiche un tableau : total des montants par ville.
+
+
+--------------------------------------------------------------
+ 6. CONSTRUIRE ET TESTER L'IMAGE DOCKER
+--------------------------------------------------------------
+docker build -t spark-jobs:0.1 .
+docker run --rm spark-jobs:0.1 /opt/spark/bin/spark-submit /opt/spark/app/demo_job.py
+
+Commandes utiles :
+  docker images                     lister les images
+  docker rmi spark-jobs:0.1         supprimer l'image
+
+
+--------------------------------------------------------------
+ 7. LANCER GITEA EN LOCAL (README, étape 1)
+--------------------------------------------------------------
+(après avoir créé docker/docker-compose.yml comme dans le README)
+
+docker compose -f docker/docker-compose.yml up -d        démarrer
+docker compose -f docker/docker-compose.yml ps           état des conteneurs
+docker compose -f docker/docker-compose.yml logs -f      suivre les logs
+docker compose -f docker/docker-compose.yml down         arrêter
+
+-> Interface web : http://localhost:3000
+
+
+--------------------------------------------------------------
+ 8. POUSSER L'IMAGE DANS LE REGISTRE GITEA (README, étape 4)
+--------------------------------------------------------------
+docker login localhost:3000
+docker tag spark-jobs:0.1 localhost:3000/<utilisateur>/spark-jobs:0.1
+docker push localhost:3000/<utilisateur>/spark-jobs:0.1
+
+
+--------------------------------------------------------------
+ 9. ENREGISTRER SON TRAVAIL AVEC GIT
+--------------------------------------------------------------
+git status
+git add .
+git commit -m "message clair sur ce qui a changé"
+git push
+
+
+--------------------------------------------------------------
+ 10. QUITTER L'ENVIRONNEMENT VIRTUEL
+--------------------------------------------------------------
+deactivate
+
+
+--------------------------------------------------------------
+ RAPPELS
+--------------------------------------------------------------
+- Toujours activer venv avant de lancer python ou pip.
+- Nouvelle librairie : pip install <nom>, puis l'ajouter avec sa
+  version dans requirements.txt.
+- Ne jamais versionner venv/, .env, ni les mots de passe ou jetons.
+- Script modifié dans jobs_spark/ : reconstruire l'image (étape 6)
+  avec un nouveau tag (0.2, 0.3...).

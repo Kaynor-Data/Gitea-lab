@@ -2,6 +2,8 @@
 
 Laboratoire d'apprentissage de **Gitea**, une forge Git auto-hébergée et légère (dépôts, issues, pull requests, CI/CD, registre de paquets).
 
+> 🚀 **Démarrage rapide** : toutes les commandes (environnement virtuel, Docker, Git) sont dans [`instruction.txt`](instruction.txt).
+
 ---
 
 ## 🎯 Objectifs
@@ -31,6 +33,8 @@ Laboratoire d'apprentissage de **Gitea**, une forge Git auto-hébergée et lég�
 ```
 Gitea-lab/
 ├── README.md
+├── instruction.txt               # commandes pas à pas (venv, Docker, Git)
+├── requirements.txt              # dépendances Python de l'environnement virtuel
 ├── LICENSE                       # licence MIT
 ├── .gitignore                    # fichiers à ne pas versionner (secrets, données, caches)
 ├── .dockerignore                 # fichiers exclus du build de l'image
