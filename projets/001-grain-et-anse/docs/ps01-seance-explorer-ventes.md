@@ -26,15 +26,35 @@ Utilisateurs des résultats : directrice commerciale, contrôle de gestion, resp
 
 ---
 
-## 2. Préparer les données (3 min)
+## 2. Préparer les données (5 min)
+
+**Première fois** (le dépôt n'est pas encore sur ta machine) :
+
+```bash
+git clone https://github.com/Kaynor-Data/Gitea-lab.git
+cd Gitea-lab
+python -m venv venv                # Linux/macOS : python3 -m venv venv
+venv\Scripts\activate              # Linux/macOS : source venv/bin/activate
+pip install -r requirements.txt
+```
+
+**Les fois suivantes** (dépôt déjà cloné) :
 
 ```bash
 cd Gitea-lab
-git pull
-venv\Scripts\activate              # Windows  (Linux/macOS : source venv/bin/activate)
-pip install -r requirements.txt
+git pull                           # récupère les dernières modifications
+venv\Scripts\activate              # Linux/macOS : source venv/bin/activate
+pip install -r requirements.txt    # utile seulement si requirements.txt a changé
+```
+
+**Puis, dans les deux cas :**
+
+```bash
 python jobs_spark/00_generer_donnees.py
 ```
+
+> `git clone` copie le dépôt **une seule fois**. `git pull` **met à jour** une copie qui existe déjà. Un deuxième `git clone` au même endroit échoue avec *« destination path already exists »*.
+> Détail de chaque commande : `instruction.txt` à la racine du dépôt.
 
 **Attendu :** 5 fichiers dans `data/raw/`, dont `ventes.csv` avec **50 200 lignes**.
 

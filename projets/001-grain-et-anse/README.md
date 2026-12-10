@@ -64,7 +64,10 @@ python jobs_spark/00_generer_donnees.py     # depuis la racine du dépôt -> dat
 
 ## 5. Commandes utiles
 
+Première fois sur une machine : `git clone`, création du `venv` et installation → voir [`instruction.txt`](../../instruction.txt), étapes 1 à 4.
+
 ```bash
+git pull                                       # récupérer les dernières modifications
 venv\Scripts\activate                          # Windows (Linux/macOS : source venv/bin/activate)
 python jobs_spark/00_generer_donnees.py        # régénérer les données
 python jobs_spark/01_explorer_ventes.py        # lancer un job
