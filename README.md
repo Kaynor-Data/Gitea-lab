@@ -41,7 +41,8 @@ Gitea-lab/
 ├── Dockerfile                    # image Spark contenant jobs_spark/ (étapes 4 et 6)
 ├── jobs_spark/
 │   └── demo_job.py               # job PySpark de démonstration
-├── dags/                         # DAGs Airflow (étape 6)
+├── dags/
+│   └── dag_demo_spark.py         # DAG Airflow qui lance demo_job.py (étape 6)
 ├── docker/
 │   └── docker-compose.yml        # Gitea + PostgreSQL (+ runner)
 ├── workflows/
@@ -52,7 +53,7 @@ Gitea-lab/
     └── journal.md                # notes et problèmes rencontrés
 ```
 
-> Les dossiers `dags/`, `docker/`, `workflows/`, `k8s/` et `docs/` se remplissent au fil des étapes.
+> Les dossiers `docker/`, `workflows/`, `k8s/` et `docs/` se remplissent au fil des étapes.
 
 ---
 
