@@ -1,5 +1,6 @@
 """
-Génère des données FICTIVES de ventes d'une chaîne de boutiques de sacs de marque (Côte d'Ivoire).
+Génère des données FICTIVES de ventes de « Grain & Anse », une chaîne de boutiques
+de sacs de marque (Côte d'Ivoire). Bloc-notes du projet : projets/001-grain-et-anse/
 
 Sortie : data/raw/  (dossier ignoré par Git)
     marques.csv    8 marques (inventées)

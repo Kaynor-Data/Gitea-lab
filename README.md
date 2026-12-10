@@ -17,9 +17,11 @@ Laboratoire d'apprentissage de **Gitea**, une forge Git auto-hébergée et lég�
 
 ---
 
-## 👜 Domaine pilote : boutique de sacs de marque
+## 👜 Domaine pilote : Grain & Anse (boutique de sacs de marque)
 
-Pour pratiquer PySpark de bout en bout, le lab utilise des **données fictives** : une chaîne de 6 boutiques + 1 boutique en ligne, 8 marques, janvier 2025 → novembre 2026.
+Pour pratiquer PySpark de bout en bout, le lab utilise des **données fictives** : **Grain & Anse**, une chaîne de 6 boutiques + 1 boutique en ligne, 8 marques, janvier 2025 → novembre 2026.
+
+📒 **Bloc-notes du projet** (contexte, données, plan, énoncés, corrigés, journal) : [`projets/001-grain-et-anse/`](projets/001-grain-et-anse/)
 
 ```bash
 python jobs_spark/00_generer_donnees.py      # crée data/raw/*.csv (50 000 ventes)
@@ -65,6 +67,8 @@ Gitea-lab/
 │   └── demo_job.py               # job PySpark de démonstration
 ├── dags/
 │   └── dag_demo_spark.py         # DAG Airflow qui lance demo_job.py (étape 6)
+├── projets/
+│   └── 001-grain-et-anse/        # bloc-notes du domaine pilote (README + docs/)
 ├── docker/
 │   └── docker-compose.yml        # Gitea + PostgreSQL (+ runner)
 ├── workflows/
