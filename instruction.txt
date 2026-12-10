@@ -9,6 +9,32 @@ Prérequis :
   - Java 17 ou plus (seulement pour lancer PySpark en local, étape 5)
 
 
+==============================================================
+ DÉMARRAGE RAPIDE
+==============================================================
+
+Première fois (le dépôt n'est pas encore sur ta machine)
+
+git clone https://github.com/Kaynor-Data/Gitea-lab.git
+cd Gitea-lab
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+
+Les fois suivantes (dépôt déjà cloné)
+
+cd Gitea-lab
+git pull
+venv\Scripts\activate
+
+Puis, dans les deux cas
+
+python jobs_spark/00_generer_donnees.py
+
+(Linux / macOS : python3 -m venv venv  et  source venv/bin/activate)
+Le détail de chaque commande est dans les étapes ci-dessous.
+
+
 --------------------------------------------------------------
  1. RÉCUPÉRER LE DÉPÔT
 --------------------------------------------------------------
