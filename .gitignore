@@ -1,0 +1,42 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Secrets / environnement (ne jamais versionner) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+kubeconfig*
+*secret*.yaml
+!*secret*.example.yaml
+
+# --- Données des conteneurs (volumes locaux) ---
+docker/data/
+data/
+
+# --- Helm ---
+k8s/charts/
+*.tgz
+
+# --- Spark / JDBC ---
+*.jar
+spark-warehouse/
+metastore_db/
+derby.log
+
+# --- Éditeurs / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+logs/

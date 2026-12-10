@@ -31,6 +31,13 @@ Laboratoire d'apprentissage de **Gitea**, une forge Git auto-hébergée et lég�
 ```
 Gitea-lab/
 ├── README.md
+├── LICENSE                       # licence MIT
+├── .gitignore                    # fichiers à ne pas versionner (secrets, données, caches)
+├── .dockerignore                 # fichiers exclus du build de l'image
+├── Dockerfile                    # image Spark contenant jobs_spark/ (étapes 4 et 6)
+├── jobs_spark/
+│   └── demo_job.py               # job PySpark de démonstration
+├── dags/                         # DAGs Airflow (étape 6)
 ├── docker/
 │   └── docker-compose.yml        # Gitea + PostgreSQL (+ runner)
 ├── workflows/
@@ -40,6 +47,8 @@ Gitea-lab/
 └── docs/
     └── journal.md                # notes et problèmes rencontrés
 ```
+
+> Les dossiers `dags/`, `docker/`, `workflows/`, `k8s/` et `docs/` se remplissent au fil des étapes.
 
 ---
 
@@ -156,10 +165,17 @@ jobs:
 
 ### Étape 4 — Registre de paquets (image Docker)
 
+Le `Dockerfile` à la racine construit une image Spark qui contient les scripts de `jobs_spark/` et les pilotes JDBC PostgreSQL et Oracle.
+
 ```bash
+# 1. Construire et tester l'image en local
+docker build -t spark-jobs:0.1 .
+docker run --rm spark-jobs:0.1 /opt/spark/bin/spark-submit /opt/spark/app/demo_job.py
+
+# 2. La pousser dans le registre Gitea
 docker login localhost:3000
-docker build -t localhost:3000/<utilisateur>/mon-image:0.1 .
-docker push localhost:3000/<utilisateur>/mon-image:0.1
+docker tag spark-jobs:0.1 localhost:3000/<utilisateur>/spark-jobs:0.1
+docker push localhost:3000/<utilisateur>/spark-jobs:0.1
 ```
 
 > ⚠️ Sans HTTPS, déclarer `localhost:3000` dans `insecure-registries` (`/etc/docker/daemon.json`).

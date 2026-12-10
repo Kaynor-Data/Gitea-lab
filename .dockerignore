@@ -1,0 +1,31 @@
+# L'image n'a besoin que du Dockerfile et de jobs_spark/ : on exclut le reste
+.git
+.gitignore
+.gitea/
+.github/
+*.md
+LICENSE
+
+dags/
+docker/
+k8s/
+docs/
+workflows/
+
+# Python
+**/__pycache__
+**/*.py[cod]
+.venv/
+venv/
+
+# Secrets / environnement
+.env
+.env.*
+*.pem
+*.key
+kubeconfig*
+*secret*.yaml
+
+# Divers
+*.log
+*.jar
