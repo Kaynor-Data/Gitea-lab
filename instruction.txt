@@ -56,6 +56,12 @@ python jobs_spark/demo_job.py
 
 -> Affiche un tableau : total des montants par ville.
 
+Générer les données du domaine pilote (ventes de sacs) :
+python jobs_spark/00_generer_donnees.py
+
+-> Crée 5 fichiers CSV dans data/raw/ (dont ventes.csv : 50 200 lignes).
+-> Pendant qu'un job Spark tourne, la Spark UI est sur http://localhost:4040
+
 
 --------------------------------------------------------------
  6. CONSTRUIRE ET TESTER L'IMAGE DOCKER

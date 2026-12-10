@@ -17,6 +17,26 @@ Laboratoire d'apprentissage de **Gitea**, une forge Git auto-hébergée et lég�
 
 ---
 
+## 👜 Domaine pilote : boutique de sacs de marque
+
+Pour pratiquer PySpark de bout en bout, le lab utilise des **données fictives** : une chaîne de 6 boutiques + 1 boutique en ligne, 8 marques, janvier 2025 → novembre 2026.
+
+```bash
+python jobs_spark/00_generer_donnees.py      # crée data/raw/*.csv (50 000 ventes)
+```
+
+| Séance | Objectif | Fichier produit |
+|---|---|---|
+| PS-01 | Explorer et profiler les données brutes, lire la Spark UI | `jobs_spark/01_explorer_ventes.py` |
+| PS-02 | Couche silver : nettoyer, quarantaine, Parquet | `jobs_spark/02_silver_ventes.py` |
+| PS-03 | Couche gold : chiffre d'affaires par mois, magasin, gamme | `jobs_spark/03_gold_indicateurs.py` |
+| PS-04 | Ventes suspectes : prix anormaux, remises | `jobs_spark/04_anomalies.py` |
+| PS-05 | Orchestrer les 4 jobs avec un DAG Airflow | `dags/dag_pilote_sacs.py` |
+
+> Les données contiennent volontairement des défauts réalistes, à découvrir pendant les séances.
+
+---
+
 ## 🧰 Prérequis
 
 | Outil | Usage |
@@ -39,7 +59,9 @@ Gitea-lab/
 ├── .gitignore                    # fichiers à ne pas versionner (secrets, données, caches)
 ├── .dockerignore                 # fichiers exclus du build de l'image
 ├── Dockerfile                    # image Spark contenant jobs_spark/ (étapes 4 et 6)
+├── data/raw/                     # CSV générés (non versionnés)
 ├── jobs_spark/
+│   ├── 00_generer_donnees.py     # données fictives : ventes de sacs de marque
 │   └── demo_job.py               # job PySpark de démonstration
 ├── dags/
 │   └── dag_demo_spark.py         # DAG Airflow qui lance demo_job.py (étape 6)
